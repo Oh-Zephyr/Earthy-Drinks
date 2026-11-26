@@ -1,0 +1,57 @@
+body.admin{background:var(--cream);font-size:1rem}
+.admin h1{font-size:clamp(1.75rem,3.5vw,2.5rem);margin-top:1.5rem}
+.admin h1:focus,#screen:focus{outline:none}
+.admin h2{font-size:1.35rem}.admin h3{font-size:1.1rem}
+.admin-head{background:var(--white);border-bottom:1px solid var(--line)}
+.admin-head .brand{margin:0}.admin-head .brand em{margin-left:0}
+.admin-nav{display:flex;gap:.25rem;overflow-x:auto}
+.admin-nav a{display:flex;align-items:center;min-height:48px;padding:0 .8rem;white-space:nowrap;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.admin-nav a[aria-current=page]{border-color:var(--forest);background:var(--cream)}
+#screen{padding-bottom:5rem;max-width:calc(1100px + 2 * var(--gutter))}
+.login{max-width:420px;margin:10vh auto;padding:1.5rem}
+.login .fields{grid-template-columns:1fr}.login .btn{width:100%}
+.block{margin-block:2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1rem}
+.stat{display:grid;gap:.2rem;padding:1rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r);text-decoration:none}
+.stat strong{font:600 1.75rem var(--head)}.stat span{font-size:.9rem;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.checklist li{display:grid;grid-template-columns:2rem 1fr;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.checklist small{display:block;color:var(--muted)}.checklist .done{color:var(--muted)}
+.list{display:grid;gap:.75rem}
+.item,.order,.faq-row{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:0 1rem}
+.item>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;cursor:pointer;padding:.5rem 0}
+.item summary span{display:grid}.item summary small{color:var(--muted)}
+.item.add{background:transparent;border-style:dashed}
+.item[open]{padding-bottom:1rem}
+.sub{margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--line)}
+.sub .item{background:var(--cream)}
+.edit{display:grid;gap:1rem;padding-top:.5rem}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.fields .wide{grid-column:1/-1}
+.field input[type=color]{padding:.25rem;height:50px;width:90px}
+.image-field{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.preview{width:90px;height:112px;object-fit:contain;background:var(--cream);border-radius:var(--r)}
+.order{padding:1rem}
+.order header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-bottom:.5rem}
+.order header h2{margin:0;font-size:1.15rem;text-transform:capitalize}
+.sub h2{font-size:1.1rem}
+.admin-head .row a{display:inline-flex;align-items:center;min-height:44px}.order p{margin:0 0 .5rem;max-width:none;overflow-wrap:anywhere}
+.order ul{list-style:disc;padding-left:1.2rem;margin-bottom:.5rem}
+.order header select{width:auto}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start;border-top:1px solid var(--line);padding-top:.75rem}
+.controls:empty{display:none}.controls details{flex:1 1 260px}.controls summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.controls select{width:auto}
+.tag{font-style:normal;font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:4px;background:#ECEADF}
+.tag.paid{background:var(--lime)}.tag.awaiting{background:var(--warn-bg)}.tag.refunded,.tag.off{background:var(--error-bg)}
+.pre{white-space:pre-wrap}
+.filter-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-block:1rem}
+.filter-row .field{flex:1 1 180px;max-width:300px}
+.chips a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.chip[aria-current=page]{background:var(--forest);border-color:var(--forest);color:var(--white)}
+.faq-row{display:grid;gap:.75rem;padding:1rem;margin:0}
+.faq-row label{display:grid;gap:.3rem;font-weight:700}.faq-row .btn{justify-self:start}
+.danger{border-color:var(--error);color:var(--error)}.danger:hover{background:var(--error);border-color:var(--error);color:var(--white)}
+.admin-head .header-row .row{flex-wrap:nowrap;gap:1rem}
