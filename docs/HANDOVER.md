@@ -26,11 +26,11 @@ The site is built and works locally. It is **not live** and is **not ready to ta
 ### Brand and photos
 
 - The logo file reads **"Earthy drink"** and carries a Meta AI watermark, which was cropped off. Please send the original logo and confirm the spelling.
-- The cucumber label makes **health claims** (blood sugar and weight management). We recommend not publishing them without proper substantiation and advice. Cucumber is switched off and its photo is not used.
+- The cucumber label makes **health claims** (blood sugar and weight management). We recommend not publishing them without proper substantiation and advice. Cucumber is switched off. Her photo of the cucumber and watermelon bottles appears in the home and About galleries, cropped so the health claims are not shown.
 - Bottle labels show Instagram `earthydrinks` and TikTok `earthydrinks4`, but the brief says social pages are not active. Links are hidden until you confirm them.
-- The "Our story" photo shows an identifiable person. Confirm she agrees to appear on the website.
+- Her portrait and hand-held bottle photos appear on the home and About pages. Confirm the people in them agree to appear on the website. Mango and cucumber bottles are visible in these galleries although both drinks are switched off.
 - Labels shown in the photos say "100% Natural" and mention no artificial preservatives. Confirm these are accurate.
-- Orange, tigernut and zobo have no product photos yet and show illustrations.
+- Orange, tigernut and zobo have no bottle photos yet. They show an ingredient photo labelled "Bottle photo coming soon".
 - Mango, cucumber and apple are switched off.
 
 ### Please approve
@@ -38,6 +38,29 @@ The site is built and works locally. It is **not live** and is **not ready to ta
 These were our choices or suggestions and are not yet client-approved: the fonts and exact colours, page layout and wording, FAQs, Paystack, guest checkout, and that customers must give an email address (Paystack needs one).
 
 The voice note was transcribed by machine. Listen to it again before fixing the schedule.
+
+## Photo credits
+
+Bottle, hand and portrait photos are the client's own. Fruit and leaf photos are from Unsplash (Unsplash Licence) except the tigernut photo.
+
+| Used for | Photographer | Source |
+|---|---|---|
+| Watermelon cut-out | Mockup Graphics | https://unsplash.com/photos/13PBliWTDng |
+| Watermelon | Floh Keitgen | https://unsplash.com/photos/aFUHu9WNO3Q |
+| Pineapple cut-out | Fernando Andrade | https://unsplash.com/photos/nAOZCYcLND8 |
+| Pineapple slice | Irene Kredenets | https://unsplash.com/photos/q5uIJgFapEI |
+| Pineapple | Vino Li | https://unsplash.com/photos/OKT6Ce9fwqI |
+| Orange cut-out | Chang Duong | https://unsplash.com/photos/bogrLtEaJ2Q |
+| Orange | Vino Li | https://unsplash.com/photos/pCjw_ygKCv0 |
+| Mango cut-out | Becky Mattson | https://unsplash.com/photos/7iLlgS5o09c |
+| Mango | Desirae Hayes-Vitor | https://unsplash.com/photos/vxtBBfMTMZ0 |
+| Cucumber cut-out | Markus Winkler | https://unsplash.com/photos/L8GbxVUQ-f0 |
+| Cucumber | Ananth Pai | https://unsplash.com/photos/rUlbvGtJLj8 |
+| Apple cut-out | Amit Lahav | https://unsplash.com/photos/rxN2MRdFJVg |
+| Dried hibiscus (zobo) | Kiryl | https://unsplash.com/photos/2DKaxvL8Vzs |
+| Dark leaves | Gilles Lambert | https://unsplash.com/photos/mSK5nNsAsLY |
+| Green leaves | David Clode | https://unsplash.com/photos/ZL9ij8IpEaA |
+| Tigernut | Salma kyari (CC0, Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Tigernut_fruit.jpg |
 
 ## Where to change things (`/admin`)
 
@@ -78,10 +101,10 @@ Staff accounts see Today, Orders, Messages and Account only.
 | 52 automated tests (payments, stock, schedule, dashboard security, email queue) | Pass on the in-memory database and on PostgreSQL 16 |
 | 30 shoppers at once buying the last 5 bottles | 5 accepted, 25 refused, each paid order counted once, stock ended at 0 |
 | Customer journey in Chromium, phone and desktop width, including a failed then successful pretend payment | Pass |
-| Dashboard journey in Chromium, desktop width | Pass |
+| Dashboard journey in Chromium, phone and desktop width | Pass |
 | Automated accessibility scan (axe), storefront and dashboard, phone and desktop width | No violations found |
 | Sideways overflow, 320 to 1440 widths including phone landscape | None |
-| Lab load speed, simulated slow phone, local server, sample data | Main content in about 1.2 to 1.7 seconds; almost no layout shift |
+| Lab load speed, simulated slow phone, local server, sample data | Main content in about 1.6 to 2.3 seconds; little layout shift |
 
 Payments and email were tested against stand-ins, not the real services.
 

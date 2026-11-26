@@ -25,7 +25,7 @@ async function page(ctx) {
   }
   const render = (status, o) => send(res, status, layout({ settings, path, origin, demo: process.env.DEMO_MODE === '1', ...o }), HTML);
 
-  if (path === '/') return render(200, { title: 'Earthy Drinks | Natural fruit juices, tigernut, zobo and custom mixes', description: 'Order watermelon, pineapple and orange juice, tigernut drink and zobo, or build your own fruit mix and preorder it from Earthy Drinks.', body: pages.home(catalog), script: 'shop' });
+  if (path === '/') return render(200, { title: 'Earthy Drinks | Natural fruit juices, tigernut, zobo and custom mixes', description: 'Order watermelon, pineapple and orange juice, tigernut drink and zobo, or build your own fruit mix and preorder it from Earthy Drinks.', body: pages.home(catalog), script: 'home' });
   if (path === '/shop') return render(200, { title: 'Shop natural drinks | Earthy Drinks', description: 'Browse Earthy Drinks fruit juices, tigernut drink and zobo, with sizes, prices and availability.', body: pages.shop(catalog, url.searchParams.get('category')), script: 'shop' });
   const prod = path.match(/^\/shop\/([a-z0-9-]+)$/);
   if (prod) {

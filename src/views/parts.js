@@ -2,20 +2,28 @@ import { esc } from '../lib/http.js';
 import { providerName } from '../lib/payments.js';
 import { naira, longDate, lagosTime } from '../format.js';
 import { icon, waLink } from './layout.js';
+import { INGREDIENT, COMPANION, isCutBottle, cutImg, photoImg } from './media.js';
 
-const ART = { 'orange-juice': 'orange', 'tigernut-drink': 'tigernut', 'zobo-drink': 'zobo', 'cucumber-juice': 'cucumber', 'watermelon-juice': 'watermelon', 'pineapple-juice': 'pineapple', 'mango-juice': 'mango' };
-
-/** Real photo when there is one; otherwise an honest illustrated placeholder (never a made-up bottle). */
+/**
+ * The drink's bottle photo when there is one. Otherwise a photograph of the main ingredient,
+ * clearly marked as waiting for a bottle photo (never a made-up bottle).
+ */
 export function productImage(p, { eager = false, sizes = '(min-width:1024px) 22vw, 45vw', note = true } = {}) {
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  const chip = note ? '<span class="photo-note">Bottle photo coming soon</span>' : '';
   if (!p.image) {
-    return `<img class="art" src="/img/fruit/${ART[p.slug] || 'generic'}.svg" alt="" width="200" height="200" ${load}>${note ? '<span class="photo-note">Photo coming soon</span>' : ''}`;
+    const photo = INGREDIENT[p.slug];
+    if (photo) return `${photoImg(photo, { cls: 'ingredient', sizes, eager })}${chip}`;
+    return `<img class="art" src="/img/fruit/generic.svg" alt="" width="200" height="200" ${load}>${chip}`;
   }
-  if (/^\/img\/[a-z-]+$/.test(p.image)) {
-    return `<img class="bottle" src="${p.image}-480.webp" srcset="${p.image}-480.webp 480w, ${p.image}-800.webp 800w" sizes="${sizes}" alt="Bottle of Earthy Drinks ${esc(p.name.toLowerCase())}" width="480" height="600" ${load}>`;
+  if (isCutBottle(p.image)) {
+    return `<img class="bottle" src="${p.image}-480.webp" srcset="${p.image}-480.webp 480w, ${p.image}-800.webp 800w" sizes="${sizes}" alt="Bottle of Earthy Drinks ${esc(p.name.toLowerCase())}" width="480" height="600" ${load} decoding="async">`;
   }
-  return `<img class="bottle" src="${esc(p.image)}" alt="Earthy Drinks ${esc(p.name.toLowerCase())}" width="480" height="600" ${load}>`;
+  return `<img class="bottle upload" src="${esc(p.image)}" alt="Earthy Drinks ${esc(p.name.toLowerCase())}" width="480" height="600" ${load}>`;
 }
+
+/** A piece of real fruit tucked beside a cut-out bottle. */
+export const companion = (p, sizes = '140px') => (isCutBottle(p.image) && COMPANION[p.slug] ? cutImg(COMPANION[p.slug], 'companion', { sizes }) : '');
 
 export const stepper = (max, label) => `<div class="stepper" data-stepper><button type="button" data-step="-1" aria-label="Fewer ${esc(label)}">−</button>
 <input type="number" inputmode="numeric" value="1" min="1" max="${max}" aria-label="Quantity of ${esc(label)}" data-qty><button type="button" data-step="1" aria-label="More ${esc(label)}">+</button></div>`;
@@ -43,7 +51,7 @@ export function buyBox(p, settings) {
 export function productCard(p, settings, heading = 'h3') {
   const status = { available: 'Available', 'sold-out': 'Sold out', unpriced: 'Ask for availability' }[p.status];
   return `<article class="product" data-product data-id="${p.id}" data-slug="${p.slug}" data-name="${esc(p.name)}" data-category="${p.category}" data-status="${p.status}" style="--accent:${esc(p.accent)}">
-  <a class="stage" href="/shop/${p.slug}" tabindex="-1" aria-hidden="true">${productImage(p)}</a>
+  <a class="stage" href="/shop/${p.slug}" tabindex="-1" aria-hidden="true">${productImage(p)}${companion(p)}</a>
   <p class="badge badge-${p.status}">${status}</p>
   <${heading} class="product-name"><a href="/shop/${p.slug}">${esc(p.name)}</a></${heading}>
   <p class="product-desc">${esc(p.description)}</p>

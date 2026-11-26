@@ -99,7 +99,15 @@ export function toast(message, { action, onAction, error = false } = {}) {
 }
 
 // ---- Cart view (drawer and /cart page share this) ----
-const thumbSrc = (img) => (!img ? '/img/fruit/generic.svg' : /^\/img\/[a-z-]+$/.test(img) ? `${img}-480.webp` : img);
+const PHOTOS = { 'watermelon-juice': 'watermelon', 'pineapple-juice': 'pineapple', 'orange-juice': 'orange', 'mango-juice': 'mango', 'cucumber-juice': 'cucumber', 'tigernut-drink': 'tigernut', 'zobo-drink': 'zobo' };
+const thumbSrc = (line) => {
+  // A mix carries its first fruit's image: show the fruit photo in place of the starter illustration.
+  const fruit = /^\/img\/fruit\/(watermelon|pineapple|orange|mango|cucumber|apple)\.svg$/.exec(line.image || '');
+  if (fruit) return `/img/cut/${fruit[1]}-360.webp`;
+  if (line.image) return /^\/img\/[a-z-]+$/.test(line.image) ? `${line.image}-480.webp` : line.image;
+  const photo = line.kind === 'mix' ? 'mix' : PHOTOS[line.slug];
+  return photo ? `/img/photo/${photo}-480.webp` : '/img/fruit/generic.svg';
+};
 let renderSeq = 0;
 
 export async function renderCart(view) {
@@ -125,7 +133,7 @@ export async function renderCart(view) {
   const lines = quote.lines.map((l, i) => {
     const step = (d, label, disabled) => el('button', { type: 'button', 'data-key': `${i}:${d}`, 'aria-label': `${label} ${l.name}`, disabled, onclick: () => cart.setQty(i, Math.max(1, items[i].qty + d)) }, d < 0 ? '−' : '+');
     return el('li', { class: 'line' },
-      el('div', { class: 'thumb', style: `--accent:${l.accent || '#B9D879'}` }, el('img', { src: thumbSrc(l.image), alt: '', width: 72, height: 90 })),
+      el('div', { class: 'thumb', style: `--accent:${l.accent || '#B9D879'}` }, el('img', { src: thumbSrc(l), class: l.image ? null : 'cover', alt: '', width: 72, height: 90 })),
       el('div', {}, el(onPage ? 'h2' : 'h3', {}, l.name), el('p', {}, [l.size, l.fruitNames].filter(Boolean).join(' · ')),
         l.unitPrice ? el('p', {}, `${money(l.unitPrice)} each`) : null,
         el('div', { class: 'line-controls' },
@@ -190,3 +198,11 @@ addEventListener('storage', (e) => { if (e.key === 'ed_cart') { updateCount(); d
 
 updateCount();
 if ($('[data-cart-view][data-page]')) renderCart($('[data-cart-view][data-page]'));
+
+// On the home page the header sits clear over the opening scene until the visitor scrolls.
+const header = $('.site-header');
+if (header && document.body.classList.contains('is-home')) {
+  const sync = () => header.classList.toggle('at-top', scrollY < 24);
+  addEventListener('scroll', sync, { passive: true });
+  sync();
+}

@@ -101,7 +101,7 @@ export function priceCart(catalog, items) {
       const product = catalog.products.find((p) => p.variants.some((v) => v.id === it.variantId));
       const variant = product?.variants.find((v) => v.id === it.variantId);
       if (!variant) { line.name = 'Unavailable drink'; line.error = 'This drink or size is no longer available. Please remove it.'; return line; }
-      Object.assign(line, { name: product.name, size: variant.size, unitPrice: variant.price, image: product.image, accent: product.accent });
+      Object.assign(line, { name: product.name, size: variant.size, unitPrice: variant.price, image: product.image, slug: product.slug, accent: product.accent });
       const wanted = take(`v${variant.id}`, it.qty);
       if (variant.available != null && wanted > variant.available) {
         line.error = variant.available === 0 ? 'Sold out. Please remove it.' : `Only ${variant.available} left. Lower the quantity.`;

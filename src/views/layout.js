@@ -20,7 +20,7 @@ export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden
 export const waLink = (settings, text) => `https://wa.me/${settings.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 export const telLink = (n) => `tel:+234${String(n).replace(/\D/g, '').replace(/^(234|0)/, '')}`;
 
-const brand = `<a class="brand" href="/"><img src="/img/logo-mark.png" alt="" width="40" height="36"><span>Earthy <em>Drinks</em></span></a>`;
+const brand = `<a class="brand" href="/"><span class="brand-mark"><img src="/img/logo-mark.png" alt="" width="40" height="36"></span><span>Earthy <em>Drinks</em></span></a>`;
 
 export function layout({ settings, title, description, path, body, script, bodyClass = '', noindex = false, jsonLd, origin, demo, chrome = true }) {
   const s = settings;
@@ -38,15 +38,15 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow"><meta name="referre
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(s.business_name)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(origin)}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#203D24">
+<meta name="theme-color" content="${path === '/' ? '#4A0716' : '#0E2414'}">
 <link rel="icon" href="/img/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <script type="module" src="/js/${script || 'core'}.js"></script>
 </head>
-<body class="${bodyClass}" data-whatsapp="${esc(s.whatsapp)}">
+<body class="${[bodyClass, path === '/' ? 'is-home' : ''].filter(Boolean).join(' ')}" data-whatsapp="${esc(s.whatsapp)}">
 <a class="skip" href="#main">Skip to content</a>
 ${demo ? '<aside aria-label="Demo notice"><p class="demo-banner">Demo mode: sample prices and test payments. Nothing here is a real offer.</p></aside>' : ''}
 ${s.announcement && chrome ? `<p class="announce">${esc(s.announcement)}</p>` : ''}
@@ -65,7 +65,7 @@ ${s.announcement && chrome ? `<p class="announce">${esc(s.announcement)}</p>` : 
 <main id="main" tabindex="-1">${body}</main>
 ${chrome ? `<footer class="site-footer">
   <div class="wrap footer-grid">
-    <div><p class="footer-brand">Earthy Drinks</p><p>Natural drinks from the goodness of the earth.</p></div>
+    <div class="footer-intro"><p class="footer-brand">Natural drinks from the goodness of the earth.</p><a class="btn btn-lime" href="/shop">Order Now</a></div>
     <nav aria-label="Footer"><h2>Explore</h2><ul>${links('')}</ul></nav>
     <div><h2>Talk to us</h2><ul>
       <li><a href="${telLink(s.phone_primary)}">${esc(s.phone_primary)}</a></li>
@@ -77,6 +77,7 @@ ${chrome ? `<footer class="site-footer">
     ${s.opening_hours || s.address || s.pickup_location ? `<div><h2>Visit and collect</h2><ul>
       ${s.pickup_location ? `<li>${esc(s.pickup_location)}</li>` : ''}${s.address ? `<li>${esc(s.address)}</li>` : ''}${s.opening_hours ? `<li>${esc(s.opening_hours)}</li>` : ''}</ul></div>` : ''}
   </div>
+  <p class="footer-word" aria-hidden="true">Earthy Drinks</p>
   <div class="wrap footer-base"><p>© ${new Date().getFullYear()} Earthy Drinks</p>${policies.length ? `<ul>${policies.map(([slug, label]) => `<li><a href="/policies/${slug}">${label}</a></li>`).join('')}</ul>` : ''}</div>
 </footer>
 <aside aria-label="WhatsApp"><a class="wa-float" href="${waLink(s, 'Hello Earthy Drinks, I have a question.')}" data-track="float" rel="noopener" aria-label="Chat with Earthy Drinks on WhatsApp">${icon('chat')}</a></aside>
